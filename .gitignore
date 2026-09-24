@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pid.json
+*.lock
+.DS_Store
+.venv/
+.env
+.env.*
+*.safetensors
+figures/assets/*.otf
+figures/assets/*.ttc

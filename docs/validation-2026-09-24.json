@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-24",
+  "command": "CUDA_VISIBLE_DEVICES='' TRITON_INTERPRET=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q quantization/hardware_grouped/tests quantization/tests/test_hw_pipeline_cpu.py ppu-runtime/tests/test_reference_order_cpu.py -ra",
+  "tests": 73,
+  "passed": 72,
+  "skipped": 1,
+  "failed": 0,
+  "skipped_cases": [
+    {
+      "name": "test_real_backend_matches_interpreter",
+      "reason": "set CHI_HW_GPU_TEST=1 to run on a device"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "torch": "2.9.0",
+    "triton": "3.5.0+git43e6ef4d",
+    "matplotlib": "3.10.1"
+  },
+  "device_tests_executed": false,
+  "model_service_started": false,
+  "notes": [
+    "Triton CPU interpreter emitted 1786 NumPy deprecation warnings.",
+    "The real-weight matrix test passed using the original checkpoint available in the source workspace. Weights are not included in the publication.",
+    "CPU checks do not replace integration tests on the target accelerator."
+  ]
+}

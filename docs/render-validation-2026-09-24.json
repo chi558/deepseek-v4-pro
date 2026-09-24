@@ -1,0 +1,78 @@
+{
+  "scripts_passed": 8,
+  "png_outputs": 9,
+  "images": [
+    {
+      "file": "original_routed_ffn_flow.png",
+      "size": [
+        2800,
+        3990
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "original_routed_ffn_gemm.png",
+      "size": [
+        2600,
+        2070
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "original_routed_ffn_simple.png",
+      "size": [
+        1400,
+        1510
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "routed_ffn_original_vs_ppu_ref_vs_w4a8_hw.png",
+      "size": [
+        4200,
+        2510
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "routed_ffn_original_vs_w4a8.png",
+      "size": [
+        4200,
+        2510
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "w4a8_grouped_gemm.png",
+      "size": [
+        2200,
+        1820
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "w4a8_grouped_gemm_algorithm.png",
+      "size": [
+        2000,
+        1860
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "w4a8_hardware_grouped_gemm.png",
+      "size": [
+        2200,
+        2264
+      ],
+      "pixels_match_source_artifact": true
+    },
+    {
+      "file": "w4a8_hardware_grouped_gemm_algorithm.png",
+      "size": [
+        2200,
+        2390
+      ],
+      "pixels_match_source_artifact": true
+    }
+  ]
+}

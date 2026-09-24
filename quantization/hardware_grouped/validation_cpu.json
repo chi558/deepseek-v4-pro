@@ -1,0 +1,97 @@
+{
+  "timestamp_utc": "2026-09-22T12:48:15.038059+00:00",
+  "cpu_validation": {
+    "mode": "Triton interpreter on CPU versus independent NumPy/integer oracle",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "31",
+    "time": "18.199",
+    "timestamp": "2026-09-22T20:46:32.705638+08:00",
+    "hostname": "dsw-1060185-575d865745-555rj"
+  },
+  "offline_compile": [
+    {
+      "kernel": "grouped_gemm_hw",
+      "N": 768,
+      "K": 7168,
+      "BM": 16,
+      "group_output_blocks": 1,
+      "right_shift_rne": false,
+      "debug": true,
+      "compiled": true,
+      "shared_bytes": 16384,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "grouped_gemm_hw",
+      "N": 7168,
+      "K": 384,
+      "BM": 16,
+      "group_output_blocks": 1,
+      "right_shift_rne": false,
+      "debug": false,
+      "compiled": true,
+      "shared_bytes": 9216,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "grouped_gemm_hw",
+      "N": 385,
+      "K": 193,
+      "BM": 32,
+      "group_output_blocks": 3,
+      "right_shift_rne": true,
+      "debug": true,
+      "compiled": true,
+      "shared_bytes": 16384,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "grouped_gemm_hw",
+      "N": 1,
+      "K": 1,
+      "BM": 16,
+      "group_output_blocks": 1,
+      "right_shift_rne": false,
+      "debug": false,
+      "compiled": true,
+      "shared_bytes": 9216,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "quantize_act_hw",
+      "K": 7168,
+      "compiled": true,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "quantize_act_hw",
+      "K": 384,
+      "compiled": true,
+      "target": "cuda sm80"
+    },
+    {
+      "kernel": "quantize_act_hw",
+      "K": 129,
+      "compiled": true,
+      "target": "cuda sm80"
+    }
+  ],
+  "ppu_execution_performed": false,
+  "live_service_changed": false,
+  "performance_measured": false,
+  "source_sha256": {
+    "quantization/hardware_grouped/__init__.py": "ed462e82dfec0ee1fb92cf62bbf3ec048d93d967b79062073106a0d7236958d8",
+    "quantization/hardware_grouped/kernels.py": "00968af6e58c5e10df054dbae1efa52d9dc6dd479dcef8e02a853307ca8b2687",
+    "quantization/hardware_grouped/reference.py": "110bd6c53d0846b901528aa4467dcd79083c6530a3e82ba3e52a8e9973deed9e",
+    "quantization/hardware_grouped/tests/test_hardware.py": "743099a68b41d93644a859add8455dd43e0fcd0ea1b89ad33d143eb5514bb270"
+  },
+  "protected_files_unchanged": {
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/routed_w4a8_kernels.py": "0996165ac2a40f7004b2adf654a4e2156e25ce8eae27a64ae86511b7a3dffbb0",
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/chi_routed_w4a8.py": "dda04523fa1a4eb63a149220e1a0e0a50046adc6bda4eb2035709fb70dd2d4be",
+    "/mnt/data/chi/deepseek-v4-pro/figures/w4a8_grouped_gemm.svg": "53969f03c8cfc669d500a0ce86523438168238a29c3a44ab77570a9738558a92",
+    "/mnt/data/chi/data/W4A8算法数据类型转换流程.md": "c4f142dba42f9cd1742be7d75a9379e6b2064a82044437fcab1ff163745902ef"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "timestamp_utc": "2026-09-22T13:14:57.615627+00:00",
+  "supersedes": "validation_cpu.json (kept as the pre-review evidence copy)",
+  "change": "Review of kernels.py/reference.py against data/W4A8算法数据类型转换流程.md. Two defects fixed: (1) an all-zero quantization group reported E=0 and inflated E_common, silently right-shifting live K slices out of INT41 -- E=-128 is now a reserved zero sentinel excluded from E_max; (2) the three per-K64 overflow checks are provably dead given the wrapper preconditions and now sit behind validate=False.",
+  "cpu_validation": {
+    "mode": "Triton interpreter on CPU versus independent NumPy/integer oracle",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "1",
+    "tests": "36",
+    "time": "14.705",
+    "timestamp": "2026-09-22T21:14:42.253045+08:00",
+    "hostname": "dsw-1060185-575d865745-555rj"
+  },
+  "ppu_execution_performed": true,
+  "ppu_execution": {
+    "device": "PPU-ZW810E (torch reports sm80, 16 visible)",
+    "method": "kernels compiled and run on device; output bits, INT48 accumulator and E_common compared element-wise against the NumPy oracle",
+    "shapes": [
+      {
+        "N": 130,
+        "K": 65,
+        "group_output_blocks": 1,
+        "BM": 16,
+        "input_div": 1
+      },
+      {
+        "N": 257,
+        "K": 129,
+        "group_output_blocks": 2,
+        "BM": 32,
+        "input_div": 2
+      },
+      {
+        "N": 768,
+        "K": 1024,
+        "group_output_blocks": 1,
+        "BM": 16,
+        "input_div": 1
+      }
+    ],
+    "result": "bit-exact on every shape; status all zero",
+    "regression_test": "tests/test_hardware.py::test_real_backend_matches_interpreter (opt-in via CHI_HW_GPU_TEST=1; the interpreter cannot reject non-constexpr Triton globals, which is how this was caught)"
+  },
+  "live_service_changed": false,
+  "performance_measured": true,
+  "performance": {
+    "note": "median of 10 iterations after 3 warmups, tokens=64, top_k=8, E=32, BM=16",
+    "grouped_gemm_hw": [
+      {
+        "N": 4096,
+        "K": 7168,
+        "before_ms": 7.12,
+        "after_ms": 5.24
+      },
+      {
+        "N": 7168,
+        "K": 2048,
+        "before_ms": 4.49,
+        "after_ms": 2.44
+      },
+      {
+        "N": 4096,
+        "K": 7168,
+        "tokens": 1,
+        "before_ms": 2.41,
+        "after_ms": 1.05
+      }
+    ],
+    "dense_bf16_reference": [
+      {
+        "shape": "512x7168x4096",
+        "torch_matmul_ms": 0.81
+      },
+      {
+        "shape": "512x2048x7168",
+        "torch_matmul_ms": 0.14
+      }
+    ],
+    "remaining_gap": "still ~6-17x a dense BF16 matmul of the same work: the K64 quantization group forces one small tl.dot per 64 columns and an INT64 accumulator tile, both required by the algorithm as specified"
+  },
+  "accuracy": {
+    "method": "CPU oracle vs float64 GEMM, K=1024-2048, relative L2",
+    "integer_pipeline_vs_exact_accumulation_of_same_codes": 0.0016,
+    "power_of_two_scale_vs_fp32_scale": {
+      "pow2": 0.288,
+      "fp32": 0.167,
+      "note": "inherent to the 2**E scale the spec mandates, not to this kernel"
+    },
+    "zero_group_defect_before_fix": {
+      "act_absmax_3e-6": 0.024,
+      "act_absmax_3.6e-7": 0.3,
+      "act_absmax_3.4e-8": 2.98
+    },
+    "zero_group_after_fix": "flat at ~1.7e-3 across the same sweep"
+  },
+  "source_sha256": {
+    "quantization/hardware_grouped/__init__.py": "ed462e82dfec0ee1fb92cf62bbf3ec048d93d967b79062073106a0d7236958d8",
+    "quantization/hardware_grouped/kernels.py": "5107cf6e81482f09bbeafd25616e6e04152ce509cfb09b136ceab90ff02925ed",
+    "quantization/hardware_grouped/reference.py": "28c7def11883e0a98f606f8e78575d80fffca0ef946e980a0c096a8aa12207b2",
+    "quantization/hardware_grouped/tests/test_hardware.py": "27c9bf2ee4aa55b7158a84971cee9fc32d6b26b17a0534e77afaa70eff548e1a"
+  },
+  "protected_files_unchanged": {
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/routed_w4a8_kernels.py": "0996165ac2a40f7004b2adf654a4e2156e25ce8eae27a64ae86511b7a3dffbb0",
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/chi_routed_w4a8.py": "dda04523fa1a4eb63a149220e1a0e0a50046adc6bda4eb2035709fb70dd2d4be",
+    "/mnt/data/chi/deepseek-v4-pro/figures/w4a8_grouped_gemm.svg": "53969f03c8cfc669d500a0ce86523438168238a29c3a44ab77570a9738558a92",
+    "/mnt/data/chi/data/W4A8算法数据类型转换流程.md": "c4f142dba42f9cd1742be7d75a9379e6b2064a82044437fcab1ff163745902ef"
+  },
+  "protected_files_still_match_pre_review": {
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/routed_w4a8_kernels.py": true,
+    "/mnt/data/chi/deepseek-v4-pro/quantization/runtime/chi_routed_w4a8.py": true,
+    "/mnt/data/chi/deepseek-v4-pro/figures/w4a8_grouped_gemm.svg": true,
+    "/mnt/data/chi/data/W4A8算法数据类型转换流程.md": true
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "original_routed_ffn_flow",
+    "width": 2800,
+    "height": 3990,
+    "minimum_font_px": 23.0,
+    "node_count": 34
+  },
+  {
+    "name": "original_routed_ffn_gemm",
+    "width": 2600,
+    "height": 2070,
+    "minimum_font_px": 24.0,
+    "node_count": 16
+  }
+]

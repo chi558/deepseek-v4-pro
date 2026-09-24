@@ -1,0 +1,3 @@
+*.svg -diff -whitespace linguist-generated=true
+*.png binary
+*.pdf binary

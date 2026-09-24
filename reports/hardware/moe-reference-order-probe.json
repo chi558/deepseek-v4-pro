@@ -1,0 +1,87 @@
+{
+  "timestamp_utc": "2026-09-23T11:20:00+00:00",
+  "probe": "ppu-runtime/probes/bench_moe_reference_order.py",
+  "patch_sha256": "3a5d960755d5f3d66bd283901ef954f05c0b67181a8bb38cc57aad5a98cb5566",
+  "device": "PPU-ZW810E, card 0, via docker exec in the running v2 service container (new privileged containers are refused by the docker authZ plugin)",
+  "contention": "card at 100% utilisation serving the Apex v2 evaluation; absolute ms are inflated and noisy, compare the two paths within a run",
+  "shapes": {
+    "E": 384,
+    "hidden": 7168,
+    "intermediate_per_rank": 384,
+    "topk": 6,
+    "swiglu_limit": 10.0
+  },
+  "baseline": "fused_marlin_moe with CHI_MOE_ACT_FAKE_QUANT=e4m3_128_ue8m0 (router weight in W2, BF16 moe_sum)",
+  "reference": "fused_marlin_moe_reference (CHI_MOE_REFERENCE_ORDER path, FP32 output)",
+  "not_measured": "cross-rank FP32 all-reduce of [routed, shared] (baseline: one BF16 all-reduce of routed+shared)",
+  "runs": [
+    [
+      {
+        "tokens": 8,
+        "baseline_ms": 6.073,
+        "reference_ms": 2.608,
+        "rel_l2_reference_vs_torch_emulation": 1.48e-05,
+        "rel_l2_baseline_vs_reference": 0.02907,
+        "ratio": 0.429
+      },
+      {
+        "tokens": 64,
+        "baseline_ms": 12.632,
+        "reference_ms": 8.296,
+        "rel_l2_reference_vs_torch_emulation": 4.27e-06,
+        "rel_l2_baseline_vs_reference": 0.0297,
+        "ratio": 0.657
+      },
+      {
+        "tokens": 512,
+        "baseline_ms": 18.348,
+        "reference_ms": 14.29,
+        "rel_l2_reference_vs_torch_emulation": 3.63e-05,
+        "rel_l2_baseline_vs_reference": 0.02954,
+        "ratio": 0.779
+      },
+      {
+        "tokens": 2048,
+        "baseline_ms": 35.088,
+        "reference_ms": 33.353,
+        "rel_l2_reference_vs_torch_emulation": 0.0001047,
+        "rel_l2_baseline_vs_reference": 0.02953,
+        "ratio": 0.951
+      }
+    ],
+    [
+      {
+        "tokens": 8,
+        "baseline_ms": 6.213,
+        "reference_ms": 2.514,
+        "rel_l2_reference_vs_torch_emulation": null,
+        "rel_l2_baseline_vs_reference": null,
+        "ratio": 0.405
+      },
+      {
+        "tokens": 64,
+        "baseline_ms": 7.533,
+        "reference_ms": 8.161,
+        "rel_l2_reference_vs_torch_emulation": null,
+        "rel_l2_baseline_vs_reference": null,
+        "ratio": 1.083
+      },
+      {
+        "tokens": 512,
+        "baseline_ms": 17.967,
+        "reference_ms": 13.379,
+        "rel_l2_reference_vs_torch_emulation": null,
+        "rel_l2_baseline_vs_reference": null,
+        "ratio": 0.745
+      },
+      {
+        "tokens": 2048,
+        "baseline_ms": 33.612,
+        "reference_ms": 33.937,
+        "rel_l2_reference_vs_torch_emulation": null,
+        "rel_l2_baseline_vs_reference": null,
+        "ratio": 1.01
+      }
+    ]
+  ]
+}
